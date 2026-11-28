@@ -506,6 +506,28 @@
       "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46101015984",
       "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46101015984/artifacts/15244854670",
       "artifact_id": "15244854670"
+    },
+    {
+      "id": "M013",
+      "periodo": "manha",
+      "data_brt": "2026-11-28",
+      "modo": "rotina",
+      "referencia": "Marcos 2:9-12",
+      "dia": 13,
+      "voz": "pm_alex+im_nicola",
+      "motor": "Manim + HyperFrames",
+      "duracao_s": 60.5,
+      "resolucao": "1080x1920",
+      "fps": "30/1",
+      "tamanho_mb": 38.48,
+      "codec_video": "h264",
+      "codec_audio": "aac",
+      "sha256": "3a4b06c2e2bdb7a962194bc9931d1aafc3dd9ff389979dbed642a30cd22511e8",
+      "commit_origem": "ee39498db26ebc8941748ff8143f8180e15ffe22",
+      "gerado_em": "2026-11-28T14:26:36.460484-03:00",
+      "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46169735650",
+      "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46169735650/artifacts/15273780875",
+      "artifact_id": "15273780875"
     }
   ]
 }
