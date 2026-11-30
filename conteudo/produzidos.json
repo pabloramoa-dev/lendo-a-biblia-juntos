@@ -550,6 +550,28 @@
       "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46289340092",
       "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46289340092/artifacts/15321681833",
       "artifact_id": "15321681833"
+    },
+    {
+      "id": "N012",
+      "periodo": "noite",
+      "data_brt": "2026-11-29",
+      "modo": "rotina",
+      "referencia": "Salmo 7:1-5",
+      "dia": 12,
+      "voz": "pm_alex+im_nicola",
+      "motor": "Manim + HyperFrames",
+      "duracao_s": 58.17,
+      "resolucao": "1080x1920",
+      "fps": "30/1",
+      "tamanho_mb": 38.23,
+      "codec_video": "h264",
+      "codec_audio": "aac",
+      "sha256": "029f88cc5fe8e2edbcba276949f533844d5d0b32744ac6e2f411d0bf9167edae",
+      "commit_origem": "0f7d60358ddf4cf204a273589d4e85f88617572c",
+      "gerado_em": "2026-11-29T23:32:34.128993-03:00",
+      "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46340761970",
+      "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/46340761970/artifacts/15342332107",
+      "artifact_id": "15342332107"
     }
   ]
 }
