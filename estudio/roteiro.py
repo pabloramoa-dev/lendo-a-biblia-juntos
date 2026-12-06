@@ -30,7 +30,7 @@ def comentarios(item):
 
 
 def montar(item: dict) -> list[dict]:
-    saida = [dict(papel="abertura", texto=item["abertura"].strip(), expressao="acolhimento", gesto="explicando")]
+    saida = [dict(papel="abertura", texto=(item.get("pergunta") or item["abertura"]).strip(), expressao="acolhimento", gesto="explicando")]
     for b in blocos(item):
         for v in b["versiculos"]:
             saida.append(dict(papel="passagem", texto=v["texto"].strip(), expressao="reflexao", gesto="livro"))
@@ -39,7 +39,7 @@ def montar(item: dict) -> list[dict]:
                               gesto="explicando"))
     if item.get("pergunta"):
         saida.append(dict(papel="pergunta", texto=item["pergunta"].strip(), expressao="duvida", gesto="apontar"))
-    saida.append(dict(papel="cta", texto=item["cta"].strip(), expressao="paz", gesto="coracao"))
+    saida.append(dict(papel="cta", texto=item["cta"].strip() + " Responda nos comentários.", expressao="paz", gesto="coracao"))
     for s in saida:
         s["palavras"] = len(s["texto"].split())
     return saida
