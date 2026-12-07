@@ -61,7 +61,9 @@ jobs:
           case "$EVENTO" in
             workflow_dispatch) P="$ESCOLHA" ;;
             schedule) case "$CRON" in "0 0 * * *"|"30 0 * * *"|"15 1 * * *") P=noite ;; *) P=manha ;; esac ;;
-            *) P=manha ;;
+            # Fim da produção (workflow_run): o turno vem da hora de Brasília.
+            # Antes caía sempre em "manha" e o Salmo da noite nunca saía.
+            *) P=auto ;;
           esac
           echo "periodo=$P" >> "$GITHUB_OUTPUT"
           echo "Turno: $P"

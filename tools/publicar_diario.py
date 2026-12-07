@@ -14,7 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -37,8 +37,36 @@ def _saida(**valores):
     print("\n".join(linhas))
 
 
+def dia_de_referencia(periodo: str, agora: datetime | None = None) -> str:
+    """Data (BRT) do episódio a publicar.
+
+    O Salmo da noite pertence ao dia em que foi produzido. Quando o disparo da
+    noite chega depois da meia-noite (o cron do GitHub atrasa horas), o
+    episódio procurado é o de ONTEM, e não um inexistente de hoje.
+    """
+    agora = (agora or datetime.now(FUSO)).astimezone(FUSO)
+    if periodo == "noite" and agora.hour < 12:
+        return (agora - timedelta(days=1)).date().isoformat()
+    return agora.date().isoformat()
+
+
+def periodo_pela_hora(agora: datetime | None = None) -> str:
+    """Turno de um disparo sem turno explícito (fim da produção): 15h-03h59 = noite."""
+    h = (agora or datetime.now(FUSO)).astimezone(FUSO).hour
+    return "noite" if h >= 15 or h < 4 else "manha"
+
+
+def _pendente(periodo: str) -> bool:
+    publicados = {p["id"] for p in _ler(PUBLICADOS, {"registros": []})["registros"]}
+    dia = dia_de_referencia(periodo)
+    return any(r.get("modo") == "rotina" and r.get("periodo") == periodo
+               and r.get("data_brt") == dia and r.get("artifact_id")
+               and r.get("id") not in publicados
+               for r in _ler(PRODUZIDOS, {"registros": []})["registros"])
+
+
 def selecionar(periodo: str, hoje: str | None = None, exigir: bool = False) -> dict | None:
-    hoje = hoje or datetime.now(FUSO).date().isoformat()
+    hoje = hoje or dia_de_referencia(periodo)
     if os.getenv("PUBLICAR_ATIVO", "false").strip().lower() != "true":
         aviso = "PUBLICAR_ATIVO não está true: publicação desabilitada."
         if exigir:
@@ -86,7 +114,7 @@ def registrar(ep_id: str, media_id: str, permalink: str) -> None:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("acao", choices=["selecionar", "registrar"])
-    p.add_argument("--periodo", choices=["manha", "noite"])
+    p.add_argument("--periodo", choices=["manha", "noite", "auto"])
     p.add_argument("--exigir", action="store_true", help="Falhar quando faltar episódio ou a publicação estiver desativada")
     p.add_argument("--id", default="")
     p.add_argument("--media-id", default="")
@@ -95,7 +123,16 @@ def main() -> int:
     if a.acao == "selecionar":
         if not a.periodo:
             raise SystemExit("Informe --periodo")
-        selecionar(a.periodo, exigir=a.exigir)
+        periodo = a.periodo
+        if periodo == "auto":
+            # Prefere o turno da hora; se ele não tem episódio pendente e o
+            # outro tem (produção muito atrasada), publica o outro.
+            periodo = periodo_pela_hora()
+            outro = "manha" if periodo == "noite" else "noite"
+            if not _pendente(periodo) and _pendente(outro):
+                periodo = outro
+        print(f"Turno: {periodo}")
+        selecionar(periodo, exigir=a.exigir)
     else:
         registrar(a.id, a.media_id, a.permalink)
     return 0
