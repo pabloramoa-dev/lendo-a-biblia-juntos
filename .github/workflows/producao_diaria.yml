@@ -9,6 +9,10 @@ on:
     - cron: '0 21 * * *'  # 18h em Brasília
     - cron: '17 21 * * *' # 18h17: reserva
     - cron: '41 21 * * *' # 18h41: reserva
+  # Disparo pontual pelo cron-job.org (06h e 18h): o schedule do GitHub tem
+  # chegado com horas de atraso. Turno definido pela hora de Brasília.
+  repository_dispatch:
+    types: [biblia_producao]
   workflow_dispatch:
     inputs:
       periodo:
