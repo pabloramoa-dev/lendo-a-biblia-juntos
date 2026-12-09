@@ -924,6 +924,28 @@
       "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/48234924362",
       "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/48234924362/artifacts/16250809412",
       "artifact_id": "16250809412"
+    },
+    {
+      "id": "M023",
+      "periodo": "manha",
+      "data_brt": "2026-12-09",
+      "modo": "rotina",
+      "referencia": "Marcos 3:20-25",
+      "dia": 23,
+      "voz": "pm_alex+im_nicola",
+      "motor": "Manim + HyperFrames",
+      "duracao_s": 75.37,
+      "resolucao": "1080x1920",
+      "fps": "30/1",
+      "tamanho_mb": 48.65,
+      "codec_video": "h264",
+      "codec_audio": "aac",
+      "sha256": "71bb376c41bf2d5c5dfb9685414af674ba0e2015a709383815224d1e6bee73b5",
+      "commit_origem": "96bbeaf62db750f7bc4163c7d145d4b17ee34778",
+      "gerado_em": "2026-12-09T06:08:37.196387-03:00",
+      "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/48266308106",
+      "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/48266308106/artifacts/16265242722",
+      "artifact_id": "16265242722"
     }
   ]
 }
