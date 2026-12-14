@@ -1122,6 +1122,28 @@
       "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/49090161777",
       "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/49090161777/artifacts/16666388476",
       "artifact_id": "16666388476"
+    },
+    {
+      "id": "M028",
+      "periodo": "manha",
+      "data_brt": "2026-12-14",
+      "modo": "rotina",
+      "referencia": "Marcos 4:10-12",
+      "dia": 28,
+      "voz": "pm_alex+im_nicola",
+      "motor": "Manim + HyperFrames",
+      "duracao_s": 54.3,
+      "resolucao": "1080x1920",
+      "fps": "30/1",
+      "tamanho_mb": 34.61,
+      "codec_video": "h264",
+      "codec_audio": "aac",
+      "sha256": "a5163dcb88662a89b3cb74332e2193033891e71f770dc5a68949553fa8e3b4ac",
+      "commit_origem": "67a293136eb2a2e10224514ca70a6fd7a6eed660",
+      "gerado_em": "2026-12-14T06:07:01.773132-03:00",
+      "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/49249658814",
+      "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/49249658814/artifacts/16734115139",
+      "artifact_id": "16734115139"
     }
   ]
 }
