@@ -16,12 +16,12 @@ RODAPE_LEITURA = "Texto bíblico: João Ferreira de Almeida, domínio público (
 
 
 def montar(item: dict, hashtags: list[str] | None = None) -> str:
-    tags = hashtags if hashtags is not None else HASHTAGS_BASE
+    tags = []  # SEO: sem hashtags, inclusive quando recebidas do chamador
 
     if item.get("formato") == "D" and len(item.get("referencias", [])) > 1:
         # leitura pura: os três textos são bíblicos, não há paráfrase a avisar
         partes = [
-            item["titulo"].strip(), "",
+            "Reflexão bíblica: " + item["titulo"].strip(), "",
             f"“{item['texto_biblico'].strip()}”", "",
             f"“{item['reflexao'].strip()}”", "",
             f"“{item['aplicacao'].strip()}”", "",
@@ -34,7 +34,7 @@ def montar(item: dict, hashtags: list[str] | None = None) -> str:
         return legenda if len(legenda) <= 2100 else legenda[:2097] + "..."
 
     partes = [
-        item["titulo"].strip(),
+        "Reflexão bíblica: " + item["titulo"].strip(),
         "",
         f"“{item['texto_biblico'].strip()}”",
         f"— {item['referencia_exibida'].strip()}",
