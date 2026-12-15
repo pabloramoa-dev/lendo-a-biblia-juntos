@@ -16,12 +16,12 @@ LIMITE = 2100  # o limite do Instagram é 2.200; deixamos folga
 
 
 def montar(item: dict, hashtags: list[str] | None = None) -> str:
-    tags = hashtags if hashtags is not None else HASHTAGS_BASE
+    tags = []  # SEO: sem hashtags, inclusive quando recebidas do chamador
 
     if item.get("formato") == "D":
         # leitura: as três referências exatas vão na legenda, já que o vídeo
         # e a capa citam só o capítulo
-        partes = [item["titulo"].strip(), ""]
+        partes = ["Leitura bíblica: " + item["titulo"].strip(), ""]
         for v in item.get("versiculos", []):
             partes += [f"“{v['texto'].strip()}”", f"— {v['referencia']}", ""]
         partes += [item["cta"].strip(), "", RODAPE_LEITURA]
@@ -31,6 +31,7 @@ def montar(item: dict, hashtags: list[str] | None = None) -> str:
         return legenda if len(legenda) <= LIMITE else legenda[: LIMITE - 3] + "..."
 
     partes = [
+        "Reflexão bíblica do dia", "",
         f"“{item['texto_biblico'].strip()}”",
         f"— {item['referencia_exibida'].strip()}",
         "",
