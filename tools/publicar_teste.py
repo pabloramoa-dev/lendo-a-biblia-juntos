@@ -68,7 +68,7 @@ def publicar(video_url: str, legenda: str, cover_url: str = "") -> dict:
         "video_url": video_url,
         **({"cover_url": cover_url} if cover_url else {}),
         "caption": legenda,
-        "share_to_feed": "true",
+        "share_to_feed": "true", "is_ai_generated": "true",
         "access_token": tok,
     })["id"]
     print(f"Container criado: {container}")
