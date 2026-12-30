@@ -1826,6 +1826,28 @@
       "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/52486743644",
       "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/52486743644/artifacts/18129814508",
       "artifact_id": "18129814508"
+    },
+    {
+      "id": "M044",
+      "periodo": "manha",
+      "data_brt": "2026-12-30",
+      "modo": "rotina",
+      "referencia": "Marcos 5:39-43",
+      "dia": 44,
+      "voz": "pm_alex+im_nicola",
+      "motor": "Manim + HyperFrames",
+      "duracao_s": 58.37,
+      "resolucao": "1080x1920",
+      "fps": "30/1",
+      "tamanho_mb": 36.8,
+      "codec_video": "h264",
+      "codec_audio": "aac",
+      "sha256": "1be6c1043fb9c7e510494a1aaaa0e6865c2b21900d7527b37d43ed69a9429695",
+      "commit_origem": "7b0892d96b4be249dc2361308dab4f429f5fe9b4",
+      "gerado_em": "2026-12-30T06:06:10.023070-03:00",
+      "run_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/52716810809",
+      "artifact_url": "https://github.com/pabloramoa-dev/lendo-a-biblia-juntos/actions/runs/52716810809/artifacts/18227575646",
+      "artifact_id": "18227575646"
     }
   ]
 }
